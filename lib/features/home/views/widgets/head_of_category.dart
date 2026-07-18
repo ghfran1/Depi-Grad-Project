@@ -7,7 +7,8 @@ class Headofcategory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-          var cubit = HomeCubit.get(context);
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    var cubit = HomeCubit.get(context);
 
     return Padding(
       padding: EdgeInsets.all(8.0.r),
@@ -18,7 +19,7 @@ class Headofcategory extends StatelessWidget {
             style: TextStyle(
               fontSize: 18.sp,
               fontWeight: FontWeight.w500,
-              color: const Color.fromRGBO(6, 0, 79, 1),
+              color: isDarkMode ? Colors.white : const Color.fromRGBO(6, 0, 79, 1),
             ),
           ),
           const Spacer(),
@@ -32,7 +33,7 @@ class Headofcategory extends StatelessWidget {
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w500,
-                color: const Color.fromRGBO(6, 0, 79, 1),
+                color: isDarkMode ? Colors.blueAccent : const Color.fromRGBO(6, 0, 79, 1),
               ),
             ),
           ),

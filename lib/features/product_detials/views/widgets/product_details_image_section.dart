@@ -57,9 +57,9 @@ class _ProductDetailsImageState extends State<ProductDetailsImage> {
   Widget _topImageButton({
     required IconData icon,
     required VoidCallback onTap,
-    Color iconColor = const Color(0xff004182),
-    Color backgroundColor = Colors.white,
-    Color borderColor = const Color(0x22004182),
+    required Color iconColor,
+    required Color backgroundColor,
+    required Color borderColor,
   }) {
     return InkWell(
       borderRadius: BorderRadius.circular(30.r),
@@ -88,17 +88,23 @@ class _ProductDetailsImageState extends State<ProductDetailsImage> {
   Widget build(BuildContext context) {
     final images = productImages;
 
+    // التحقق من وضع الـ Dark Mode الحالي
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
+    // الألوان الديناميكية بناءً على المود
+    final cardBackgroundColor = isDarkMode ? const Color(0xFF1E293B) : Colors.white;
+    final primaryBlue = isDarkMode ? const Color(0xFF64B5F6) : const Color(0xff004182);
+    final borderColor = isDarkMode ? const Color(0xFF334155) : const Color(0xff004182).withOpacity(0.15);
+
     return Stack(
       children: [
         Container(
           width: double.infinity,
           padding: EdgeInsets.all(16.r),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: cardBackgroundColor,
             borderRadius: BorderRadius.circular(16.r),
-            border: Border.all(
-              color: const Color(0xff004182).withOpacity(0.15),
-            ),
+            border: Border.all(color: borderColor),
           ),
           child: Column(
             children: [
@@ -117,9 +123,9 @@ class _ProductDetailsImageState extends State<ProductDetailsImage> {
                       images[index],
                       loadingBuilder: (context, child, loadingProgress) {
                         if (loadingProgress == null) return child;
-                        return const Center(
+                        return Center(
                           child: CircularProgressIndicator(
-                            color: Color(0xff004182),
+                            color: primaryBlue,
                           ),
                         );
                       },
@@ -132,26 +138,24 @@ class _ProductDetailsImageState extends State<ProductDetailsImage> {
                           ),
                         );
                       },
-                      frameBuilder:
-                          (context, child, frame, wasSynchronouslyLoaded) {
-                            return LayoutBuilder(
-                              builder: (context, constraints) {
-                                return FittedBox(
-                                  fit: BoxFit.contain,
-                                  child: SizedBox(
-                                    width: constraints.maxWidth,
-                                    height: constraints.maxHeight,
-                                    child: child,
-                                  ),
-                                );
-                              },
+                      frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+                        return LayoutBuilder(
+                          builder: (context, constraints) {
+                            return FittedBox(
+                              fit: BoxFit.contain,
+                              child: SizedBox(
+                                width: constraints.maxWidth,
+                                height: constraints.maxHeight,
+                                child: child,
+                              ),
                             );
                           },
+                        );
+                      },
                     );
                   },
                 ),
               ),
-
               if (images.length > 1) ...[
                 SizedBox(height: 12.h),
                 Row(
@@ -165,8 +169,8 @@ class _ProductDetailsImageState extends State<ProductDetailsImage> {
                       height: 8.h,
                       decoration: BoxDecoration(
                         color: currentIndex == index
-                            ? const Color(0xff004182)
-                            : const Color(0xffD9D9D9),
+                            ? primaryBlue
+                            : (isDarkMode ? const Color(0xFF475569) : const Color(0xffD9D9D9)),
                         borderRadius: BorderRadius.circular(20.r),
                       ),
                     ),
@@ -176,28 +180,33 @@ class _ProductDetailsImageState extends State<ProductDetailsImage> {
             ],
           ),
         ),
-
+        
+        // زر المشاركة
         Positioned(
           top: 12.h,
           left: 12.w,
           child: _topImageButton(
             icon: Icons.share_outlined,
+            iconColor: isDarkMode ? Colors.white : const Color(0xff004182),
+            backgroundColor: isDarkMode ? const Color(0xFF334155) : Colors.white,
+            borderColor: isDarkMode ? Colors.transparent : const Color(0x22004182),
             onTap: widget.onShareTap,
           ),
         ),
 
+        // زر المفضلة
         Positioned(
           top: 12.h,
           right: 12.w,
           child: _topImageButton(
             icon: widget.isFavorite ? Icons.favorite : Icons.favorite_border,
-            iconColor: widget.isFavorite ? Colors.red : const Color(0xff004182),
+            iconColor: widget.isFavorite ? Colors.red : (isDarkMode ? Colors.white : const Color(0xff004182)),
             backgroundColor: widget.isFavorite
-                ? Colors.red.withOpacity(0.08)
-                : Colors.white,
+                ? Colors.red.withOpacity(0.15)
+                : (isDarkMode ? const Color(0xFF334155) : Colors.white),
             borderColor: widget.isFavorite
-                ? Colors.red.withOpacity(0.35)
-                : const Color(0xff004182).withOpacity(0.18),
+                ? Colors.red.withOpacity(0.4)
+                : (isDarkMode ? Colors.transparent : const Color(0xff004182).withOpacity(0.18)),
             onTap: widget.onFavoriteTap,
           ),
         ),

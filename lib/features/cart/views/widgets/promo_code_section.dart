@@ -31,6 +31,9 @@ class _PromoCodeSectionState extends State<PromoCodeSection> {
 
   @override
   Widget build(BuildContext context) {
+    // التحقق من وضع الـ Dark Mode الحالي
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 8.w),
       child: Row(
@@ -38,8 +41,17 @@ class _PromoCodeSectionState extends State<PromoCodeSection> {
           Expanded(
             child: TextField(
               controller: promoController,
-              decoration: const InputDecoration(
+              // تغيير لون كتابة النص داخل الحقل بناءً على المود
+              style: TextStyle(
+                color: isDarkMode ? Colors.white : const Color(0xff06004F),
+                fontSize: 15.sp,
+              ),
+              decoration: InputDecoration(
                 hintText: "Promo Code",
+                // تغيير لون الـ hintText في الدارك مود
+                hintStyle: TextStyle(
+                  color: isDarkMode ? Colors.grey[400] : const Color(0xffA0A0A0),
+                ),
                 border: InputBorder.none,
               ),
             ),
@@ -53,18 +65,24 @@ class _PromoCodeSectionState extends State<PromoCodeSection> {
             child: ElevatedButton(
               onPressed: applyPromo,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF004182),
+                // خلفية الزرار: أزرق فاتح في الدارك، وأزرق غامق في اللايت
+                backgroundColor: isDarkMode ? const Color(0xFF64B5F6) : const Color(0xFF004182),
                 elevation: 0,
                 padding: EdgeInsets.zero,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16.r),
-                  side: const BorderSide(color: Color(0xff06004F), width: 1.2),
+                  side: BorderSide(
+                    // تعديل لون الحافة ليناسب المود المحيط به
+                    color: isDarkMode ? const Color(0xFF64B5F6) : const Color(0xff06004F),
+                    width: 1.2,
+                  ),
                 ),
               ),
               child: Text(
                 "Apply",
                 style: TextStyle(
-                  color: Colors.white,
+                  // لون النص: أسود في الدارك لمزيد من التباين، وأبيض في اللايت
+                  color: isDarkMode ? Colors.black : Colors.white,
                   fontSize: 15.sp,
                   fontWeight: FontWeight.w600,
                 ),
@@ -75,4 +93,10 @@ class _PromoCodeSectionState extends State<PromoCodeSection> {
       ),
     );
   }
+
+  @override
+  void dispose() {
+    promoController.dispose();
+    super.dispose();
   }
+}

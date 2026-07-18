@@ -15,6 +15,8 @@ class ProductByCategoryPhotoItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+    
     return BlocBuilder<CategoryCubit, CategoryStates>(
       builder: (context, state) {
         CategoryCubit categoryCubit = CategoryCubit.get(context);
@@ -37,13 +39,13 @@ class ProductByCategoryPhotoItem extends StatelessWidget {
               memCacheHeight: 300,
               imageUrl: categoryCubit.productOFcategory[index].imagecover,
               placeholder: (context, url) => Shimmer.fromColors(
-                baseColor: Colors.grey[300]!,
-                highlightColor: Colors.grey[200]!,
+                baseColor: isDarkMode ? Colors.grey.shade800 : Colors.grey[300]!,
+                highlightColor: isDarkMode ? Colors.grey.shade700 : Colors.grey[200]!,
                 period: const Duration(milliseconds: 800),
                 child: Container(
                   height: 200.h,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: isDarkMode ? Colors.grey.shade900 : Colors.white,
                     borderRadius: BorderRadius.circular(12.r),
                   ),
                 ),

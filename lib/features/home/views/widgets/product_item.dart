@@ -14,6 +14,7 @@ class ProductItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     final product = products[index];
 
     return InkWell(
@@ -34,12 +35,12 @@ class ProductItem extends StatelessWidget {
           memCacheWidth: 400,
           memCacheHeight: 400,
           placeholder: (context, url) => Shimmer.fromColors(
-            baseColor: Colors.grey[300]!,
-            highlightColor: Colors.grey[200]!,
+            baseColor: isDarkMode ? Colors.grey.shade800 : Colors.grey[300]!,
+            highlightColor: isDarkMode ? Colors.grey.shade700 : Colors.grey[200]!,
             child: Container(
               height: 200.h,
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: isDarkMode ? Colors.grey.shade900 : Colors.white,
                 borderRadius: BorderRadius.circular(12.r),
               ),
             ),

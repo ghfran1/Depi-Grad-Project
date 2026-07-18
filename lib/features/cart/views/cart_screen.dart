@@ -20,16 +20,13 @@ class CartScreen extends StatefulWidget {
 
 class _CartScreenState extends State<CartScreen> {
   int discount = 0;
-
   List products = [];
   double totalPrice = 0;
 
   @override
   void initState() {
     super.initState();
-
     print("Cart Screen Opened");
-
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<CartCubit>().getCart();
     });
@@ -37,17 +34,21 @@ class _CartScreenState extends State<CartScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
+    // 1. فحص حالة الثيم (دارك مود ولا لا؟)
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
+    return Scaffold(
+      // 2. تحديث خلفية الشاشة ديناميكياً
+      backgroundColor: isDark ? const Color(0xFF121212) : Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: isDark ? const Color(0xFF121212) : Colors.white,
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(
+          icon: Icon(
             Icons.arrow_back_ios_new_rounded,
-            color: Color(0xFF004182),
+            // 3. تفتيح السهم في الدارك مود ليظهر بوضوح
+            color: isDark ? Colors.white : const Color(0xFF004182),
             size: 25,
           ),
           onPressed: () {
@@ -60,7 +61,6 @@ class _CartScreenState extends State<CartScreen> {
             borderRadius: BorderRadius.circular(8),
             onTap: () {
               LayoutCubit.get(context).changebottomstate(0);
-
               Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(builder: (_) => const Shoplayout()),
@@ -73,23 +73,17 @@ class _CartScreenState extends State<CartScreen> {
                 Text(
                   "Depi Store",
                   style: TextStyle(
-                    color: const Color(0xff06004F),
+                    // 4. لون العنوان الرئيسي يقلب أبيض في الدارك مود
+                    color: isDark ? Colors.white : const Color(0xff06004F),
                     fontSize: 20.sp,
                     fontWeight: FontWeight.w700,
                     letterSpacing: .3,
                   ),
                 ),
-                // SizedBox(width: 8.w),
-                // Icon(
-                //   Icons.shopping_bag_outlined,
-                //   color: Color(0xff004182),
-                //   size: 28.sp,
-                // ),
               ],
             ),
           ),
         ),
-        // آيكون الشنطة والنقطة الحمراء ثابتة علطول
         actions: [
           BlocBuilder<CartCubit, CartStates>(
             builder: (context, state) {
@@ -101,16 +95,16 @@ class _CartScreenState extends State<CartScreen> {
                   alignment: Alignment.center,
                   children: [
                     IconButton(
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.shopping_bag_outlined,
-                        color: Color(0xFF004182),
+                        // 5. لون أيقونة الشنطة في الـ AppBar
+                        color: isDark ? const Color(0xFF64B5F6) : const Color(0xFF004182),
                         size: 26,
                       ),
                       onPressed: () {
                         // الأكشن بتاعك هنا
                       },
                     ),
-
                     if (cartCubit.cartCount > 0)
                       Positioned(
                         top: 12,
@@ -143,7 +137,16 @@ class _CartScreenState extends State<CartScreen> {
           }
 
           if (products.isEmpty) {
-            return const Center(child: Text("Your cart is empty"));
+            return Center(
+              child: Text(
+                "Your cart is empty",
+                // 6. تلوين نص الكارت الفاضي ليتماشى مع الثيم
+                style: TextStyle(
+                  color: isDark ? Colors.white70 : Colors.black54,
+                  fontSize: 16.sp,
+                ),
+              ),
+            );
           }
 
           return Padding(
@@ -153,20 +156,17 @@ class _CartScreenState extends State<CartScreen> {
                 Expanded(
                   child: CartItemsList(
                     products: products,
-
                     onDelete: (index) {
                       final productId = products[index]['product']['_id'];
 
                       setState(() {
                         totalPrice -=
                             products[index]['price'] * products[index]['count'];
-
                         products.removeAt(index);
                       });
 
                       context.read<CartCubit>().removeFromCart(productId);
                     },
-
                     onQuantityChanged: (priceChange) {
                       setState(() {
                         totalPrice += priceChange;
@@ -174,9 +174,7 @@ class _CartScreenState extends State<CartScreen> {
                     },
                   ),
                 ),
-
                 SizedBox(height: 20.h),
-
                 PromoCodeSection(
                   onApply: (value) {
                     setState(() {
@@ -184,23 +182,20 @@ class _CartScreenState extends State<CartScreen> {
                     });
                   },
                 ),
-
                 SizedBox(height: 19.h),
               ],
             ),
           );
         },
       ),
-
+      // 7. الـ bottomNavigationBar متفاعل مع تحديثات الـ State ويدعم الـ Dark Mode داخلياً
       bottomNavigationBar: BlocBuilder<CartCubit, CartStates>(
         builder: (context, state) {
-          if (state is CartLoadedState) {
-            final total = state.cartData['data']['totalCartPrice'].toDouble();
-
-            return CartSummary(totalPrice: total, discount: discount);
+          if (products.isEmpty) {
+            return const SizedBox();
           }
-
-          return const SizedBox();
+          // نمرر الـ totalPrice الحالي المحدث من الـ setState عشان الـ UI يسمع علطول
+          return CartSummary(totalPrice: totalPrice, discount: discount);
         },
       ),
     );

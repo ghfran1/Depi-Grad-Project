@@ -14,10 +14,16 @@ class CategoryItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // تحديد ما إذا كان التطبيق في الوضع الداكن حالياً
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     return InkWell(
       onTap: onTap,
       child: Container(
-        color: isSelected ? Colors.white : Colors.transparent,
+        // تعديل لون الخلفية للعنصر المحدد بناءً على الثيم
+        color: isSelected 
+            ? (isDarkMode ? Colors.grey.shade900 : Colors.white) 
+            : Colors.transparent,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
         child: Row(
           children: [
@@ -26,7 +32,8 @@ class CategoryItem extends StatelessWidget {
                 width: 6,
                 height: 35,
                 decoration: BoxDecoration(
-                  color: const Color(0xff004182),
+                  // خط التحديد الجانبي بيتحول للون أزرق فاتح واضح في الـ Dark Mode
+                  color: isDarkMode ? Colors.blueAccent : const Color(0xff004182),
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -38,7 +45,8 @@ class CategoryItem extends StatelessWidget {
                 title,
                 style: TextStyle(
                   fontSize: 13,
-                  color: const Color(0xff004182),
+                  // لون النص بيتحول للأبيض في الـ Dark Mode
+                  color: isDarkMode ? Colors.white : const Color(0xff004182),
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
                 ),
               ),

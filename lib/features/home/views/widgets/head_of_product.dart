@@ -6,6 +6,8 @@ class Headofproduct extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     return   Padding(
                     padding: EdgeInsets.all(8.0.r),
                     child: Text(
@@ -13,7 +15,7 @@ class Headofproduct extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 18.sp,
                         fontWeight: FontWeight.bold,
-                        color: const Color.fromRGBO(6, 0, 79, 1),
+                        color: isDarkMode ? Colors.white : const Color.fromRGBO(6, 0, 79, 1),
                       ),
                     ),
                   );

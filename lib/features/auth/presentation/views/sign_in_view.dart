@@ -39,10 +39,10 @@ class _SignInViewState extends State<SignInView> {
             CacheHelper.saveData(key: 'isLoggedIn', value: true);
 
             ScaffoldMessenger.of(context).showSnackBar(
-              
-              const SnackBar(
-                backgroundColor: Colors.green,
-                content: Text('Login Success')),
+              const SnackBar(content: Text('Login Success!.'),
+                  backgroundColor: Colors.green,
+
+              ),
             );
             
             Navigator.pushReplacement(
@@ -51,7 +51,8 @@ class _SignInViewState extends State<SignInView> {
             );
           } else if (state is AuthFailure) {
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('Error: ${state.errMessage}')),
+              SnackBar(content: Text('Error: ${state.errMessage}'),
+              backgroundColor: Colors.red,),
             );
           }
         },
@@ -64,119 +65,128 @@ class _SignInViewState extends State<SignInView> {
         builder: (context, state) {
           return Padding(
             padding: const EdgeInsets.all(16.0),
-            child: Center(
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 60),
                   
-                  children: [
-                    
-                    const Text(
-                      'Welcome Back To Depi Store', 
-                      style: TextStyle(color: AppColors.white, fontSize: 24, fontWeight: FontWeight.bold),
-                    ),
-                    const Text(
-                      'Please sign in with your mail', 
-                      style: TextStyle(color: AppColors.white, fontSize: 14),
-                    ),
-                    const SizedBox(height: 30),
-                    const Text(
-                      'Email / User Name', 
-                      style: TextStyle(color: AppColors.white, fontSize: 16),
-                    ),
-                    const SizedBox(height:10),
-              
-                    CustomTextField(
-                      hintText: 'enter your name or email', 
-                      controller: emailController,
-                    ),
-                    const SizedBox(height: 20),
-                    const Text(
-                      'Password', 
-                      style: TextStyle(color: AppColors.white, fontSize: 16),
-                    ),
-                    const SizedBox(height: 10),
-              
-              
-              
-                    
-                    CustomTextField(
-                      hintText: 'enter your password', 
-                      controller: passwordController,
-                      isPassword: isPasswordHidden, 
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          isPasswordHidden ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-                          color: AppColors.primaryColor, 
-                        ),
-                        onPressed: () {
-                          setState(() {
-                            isPasswordHidden = !isPasswordHidden;
-                          });
-                        },
+                Center(
+  child: Text(
+    'STORE',
+    style: TextStyle(
+      color: AppColors.white,
+      fontSize: 40,
+      fontWeight: FontWeight.bold,
+      letterSpacing: 2,
+    ),
+  ),
+),
+                  const SizedBox(height: 40),
+                  const Text(
+                    'Welcome Back To Store', 
+                    style: TextStyle(color: AppColors.white, fontSize: 24, fontWeight: FontWeight.bold),
+                  ),
+                  const Text(
+                    'Please sign in with your mail', 
+                    style: TextStyle(color: AppColors.white, fontSize: 14),
+                  ),
+                  const SizedBox(height: 30),
+                  const Text(
+                    'Email / User Name', 
+                    style: TextStyle(color: AppColors.white, fontSize: 16),
+                  ),
+                  const SizedBox(height: 10),
+                  CustomTextField(
+                    hintText: 'enter your name or email', 
+                    controller: emailController,
+                  ),
+                  const SizedBox(height: 20),
+                  const Text(
+                    'Password', 
+                    style: TextStyle(color: AppColors.white, fontSize: 16),
+                  ),
+                  const SizedBox(height: 10),
+
+
+
+                  
+                  CustomTextField( //"ده حقل إدخال كلمة المرور."
+                    hintText: 'enter your password', 
+                    controller: passwordController,//"بربط الحقل بالـ Controller علشان أقدر أقرأ قيمة الباسورد وأتعامل معاها."
+                    isPassword: isPasswordHidden, 
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        isPasswordHidden ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                        color: AppColors.primaryColor, 
                       ),
+                      onPressed: () {
+                        setState(() {
+                          isPasswordHidden = !isPasswordHidden;
+                        });
+                      },
                     ),
-              
-                    
-                    const SizedBox(height: 10),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: GestureDetector(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (context) => const ForgotPasswordView()),
-                          );
-                        },
-                        child: const Text(
-                          'Forgot password', 
-                          style: TextStyle(
-                            color: AppColors.white,
-                            decoration: TextDecoration.underline, 
-                          ),
-                        ),
-                      ),
-                    ),
-              
-                    const SizedBox(height: 40),
-                    SizedBox(
-                      width: double.infinity,
-                      height: 55,
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.white,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-                        ),
-                        onPressed: state is AuthLoading 
-                            ? null 
-                            : () {
-                                BlocProvider.of<AuthCubit>(context).login(
-                                  email: emailController.text.trim(),
-                                  password: passwordController.text.trim(),
-                                );
-                              },
-                        child: state is AuthLoading 
-                            ? const CircularProgressIndicator(color: AppColors.primaryColor)
-                            : const Text(
-                                'Login', 
-                                style: TextStyle(color: AppColors.primaryColor, fontSize: 18, fontWeight: FontWeight.bold),
-                              ),
-                      ),
-                    ),
-                    const SizedBox(height: 20),
-                    Center(
-                      child: GestureDetector(
-                        onTap: () {
-                          Navigator.push(context, MaterialPageRoute(builder: (context) => const SignUpView()));
-                        },
-                        child: const Text(
-                          "Don't have an account? Create Account", 
-                          style: TextStyle(color: AppColors.white),
+                  ),
+
+                  
+                  const SizedBox(height: 10),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: GestureDetector(
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(builder: (context) => const ForgotPasswordView()),
+                        );
+                      },
+                      child: const Text(
+                        'Forgot password', 
+                        style: TextStyle(
+                          color: AppColors.white,
+                          decoration: TextDecoration.underline, 
                         ),
                       ),
                     ),
-                  ],
-                ),
+                  ),
+
+                  const SizedBox(height: 40),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 55,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.white,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                      ),
+                      onPressed: state is AuthLoading 
+                          ? null 
+                          : () {
+                              BlocProvider.of<AuthCubit>(context).login(
+                                email: emailController.text.trim(),
+                                password: passwordController.text.trim(),
+                              );
+                            },
+                      child: state is AuthLoading 
+                          ? const CircularProgressIndicator(color: AppColors.primaryColor)
+                          : const Text(
+                              'Login', 
+                              style: TextStyle(color: AppColors.primaryColor, fontSize: 18, fontWeight: FontWeight.bold),
+                            ),
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Center(
+                    child: GestureDetector(
+                      onTap: () {
+                        Navigator.push(context, MaterialPageRoute(builder: (context) => const SignUpView()));
+                      },
+                      child: const Text(
+                        "Don't have an account? Create Account", 
+                        style: TextStyle(color: AppColors.white),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           );

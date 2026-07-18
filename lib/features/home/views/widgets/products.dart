@@ -3,7 +3,6 @@ import 'package:depi/features/home/views/widgets/product_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
 class Products extends StatelessWidget {
   const Products({required this.products, super.key});
 
@@ -11,7 +10,9 @@ class Products extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  SliverPadding(
+    // This grid contains only the list widgets, but we'll leave it open for 
+    // any future styling or structural background modifications if needed.
+    return SliverPadding(
       padding: const EdgeInsets.all(8.0),
       sliver: SliverGrid(
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -28,6 +29,5 @@ class Products extends StatelessWidget {
         ),
       ),
     );
-  
   }
 }

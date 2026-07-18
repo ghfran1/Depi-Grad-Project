@@ -1,7 +1,7 @@
 import 'package:depi/core/widgets/textformfiled.dart';
 import 'package:depi/features/cart/controller/cart_cubit.dart';
 import 'package:depi/features/cart/controller/cart_states.dart';
-import 'package:depi/features/cart/views/cartScreen.dart';
+import 'package:depi/features/cart/views/cart_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

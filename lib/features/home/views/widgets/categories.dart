@@ -13,6 +13,8 @@ class Categories extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     return BlocBuilder<CategoryCubit, CategoryStates>(
       builder: (context, state) {
         var cubit = CategoryCubit.get(context);
@@ -51,13 +53,13 @@ class Categories extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Shimmer.fromColors(
-                          baseColor: Colors.grey[300]!,
-                          highlightColor: Colors.grey[100]!,
+                          baseColor: isDarkMode ? Colors.grey.shade800 : Colors.grey[300]!,
+                          highlightColor: isDarkMode ? Colors.grey.shade700 : Colors.grey[100]!,
                           child: Container(
                             height: 100.h,
                             width: 100.h,
-                            decoration: const BoxDecoration(
-                              color: Colors.white,
+                            decoration: BoxDecoration(
+                              color: isDarkMode ? Colors.grey.shade900 : Colors.white,
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -73,8 +75,9 @@ class Categories extends StatelessWidget {
                           decoration: BoxDecoration(
                             border: Border.all(
                               width: 1,
-                              color: const Color(0xff004182)
-                                  .withAlpha(70),
+                              color: isDarkMode 
+                                  ? Colors.blueAccent.withAlpha(70)
+                                  : const Color(0xff004182).withAlpha(70),
                             ),
                             shape: BoxShape.circle,
                             image: DecorationImage(
@@ -90,12 +93,9 @@ class Categories extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 16.sp,
-                            color: const Color.fromRGBO(
-                              6,
-                              0,
-                              79,
-                              1,
-                            ),
+                            color: isDarkMode 
+                                ? Colors.white 
+                                : const Color.fromRGBO(6, 0, 79, 1),
                           ),
                         ),
                       ],

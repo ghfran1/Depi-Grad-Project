@@ -19,6 +19,9 @@ class ProductDetailsInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // تحديد ما إذا كان التطبيق في الوضع الداكن حالياً
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -31,7 +34,7 @@ class ProductDetailsInfo extends StatelessWidget {
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w700,
-            color: const Color(0xff06004F),
+            color: isDarkMode ? Colors.white : const Color(0xff06004F),
             height: 1.4,
           ),
         ),
@@ -50,7 +53,7 @@ class ProductDetailsInfo extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 22.sp,
                       fontWeight: FontWeight.w800,
-                      color: const Color(0xff06004F),
+                      color: isDarkMode ? Colors.white : const Color(0xff06004F),
                     ),
                   ),
                   SizedBox(height: 8.h),
@@ -62,7 +65,7 @@ class ProductDetailsInfo extends StatelessWidget {
                           cubit.formatPrice(product.price),
                           style: TextStyle(
                             fontSize: 15.sp,
-                            color: const Color(0xff004182).withOpacity(0.6),
+                            color: isDarkMode ? Colors.grey.shade400 : const Color(0xff004182).withOpacity(0.6),
                             decoration: TextDecoration.lineThrough,
                           ),
                         ),
@@ -122,7 +125,7 @@ class ProductDetailsInfo extends StatelessWidget {
                             children: [
                               Icon(
                                 Icons.access_time_outlined,
-                                color: const Color(0xff004CFF),
+                                color: isDarkMode ? Colors.blueAccent : const Color(0xff004CFF),
                                 size: 22.sp,
                               ),
                               SizedBox(width: 8.w),
@@ -141,7 +144,7 @@ class ProductDetailsInfo extends StatelessWidget {
                           vertical: 10.h,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xffEBF1FF),
+                          color: isDarkMode ? Colors.grey.shade800 : const Color(0xffEBF1FF),
                           borderRadius: BorderRadius.circular(10.r),
                         ),
                         child: Text(
@@ -151,7 +154,7 @@ class ProductDetailsInfo extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 13.sp,
                             fontWeight: FontWeight.w700,
-                            color: const Color(0xff004182),
+                            color: isDarkMode ? Colors.blue.shade200 : const Color(0xff004182),
                           ),
                         ),
                       ),
@@ -168,7 +171,7 @@ class ProductDetailsInfo extends StatelessWidget {
               '${product.ratingsAverage} (${product.ratingsQuantity} reviews)',
               style: TextStyle(
                 fontSize: 14.sp,
-                color: const Color(0xff06004F),
+                color: isDarkMode ? Colors.white : const Color(0xff06004F),
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -187,18 +190,18 @@ class ProductDetailsInfo extends StatelessWidget {
           trimExpandedText: ' Show Less',
           style: TextStyle(
             fontSize: 14.sp,
-            color: Colors.grey.shade700,
+            color: isDarkMode ? Colors.grey.shade300 : Colors.grey.shade700,
             height: 1.6,
           ),
           moreStyle: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.bold,
-            color: const Color(0xff004182),
+            color: isDarkMode ? Colors.blueAccent : const Color(0xff004182),
           ),
           lessStyle: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.bold,
-            color: const Color(0xff004182),
+            color: isDarkMode ? Colors.blueAccent : const Color(0xff004182),
           ),
         ),
       ],

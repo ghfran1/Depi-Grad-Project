@@ -1,10 +1,8 @@
-import 'package:depi/core/cash/cache_helper.dart';
 import 'package:depi/core/utils/app_colors.dart';
 import 'package:depi/features/auth/presentation/views/sign_in_view.dart';
-
-import 'package:depi/features/layout/views/shop_layout.dart';
-
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:depi/features/setting/controller/theme_cubit.dart';
 
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
@@ -14,36 +12,11 @@ class SettingScreen extends StatefulWidget {
 }
 
 class _SettingScreenState extends State<SettingScreen> {
-  bool _notificationsEnabled = true;
   String _userName = "Ghofran Sabry"; 
+  String _currentLanguage = "English"; // لغة التطبيق الحالية (افتراضياً إنجليزي)
 
-  @override
-  void initState() {
-    super.initState();
-    _loadSettings();
-  }
-
-  Future<void> _loadSettings() async {
-    final bool? cachedNotif = CacheHelper.getData(key: 'notifications_enabled') as bool?;
-    if (cachedNotif != null) {
-      setState(() {
-        _notificationsEnabled = cachedNotif;
-      });
-    }
-  }
-
-
-
-
-  Future<void> _logout(BuildContext context) async {
-    await CacheHelper.removeData(key: 'token');
-    await CacheHelper.saveData(
-      key: 'isLoggedIn',
-      value: false,
-    );
-
-    if (!mounted) return;
-
+  // دالة تسجيل الخروج (تم تبسيطها لتعتمد على النقل للشاشة فقط بدون كاش الـ Backend)
+  void _logout(BuildContext context) {
     Navigator.pushAndRemoveUntil(
       context,
       MaterialPageRoute(
@@ -56,81 +29,73 @@ class _SettingScreenState extends State<SettingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-    
-      body: ListView(//"ListView بتخلي الصفحة قابلة للتمرير لو المحتوى كبير."
+      body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10.0),
         children: [
-          _buildSectionHeader("Account & Security"),//"دي Widget أنا عاملها علشان تعرض عنوان كل قسم بدل ما أكرر نفس الكود."
+          _buildSectionHeader("Account & Security"),
           _buildSettingTile(
+            context,
             icon: Icons.person_outline,
             title: "Edit Profile",
             subtitle: "Name: $_userName", 
             onTap: () => _showEditProfileSheet(context),
           ),
           _buildSettingTile(
+            context,
             icon: Icons.lock_outline,
             title: "Change Password",
             subtitle: "Update and secure your password",
             onTap: () => _showChangePasswordDialog(context),
           ),
           
-          const Divider(height: 30),//"Divider هو خط فاصل بين العناصر علشان ينظم شكل الصفحة ويقسم الأقسام عن بعض."
+          const Divider(height: 30),
 
-
-
-
-//"هنا بدأت قسم اسمه Preferences باستخدام _buildSectionHeader. بعد كده استخدمت Card علشان أحط عنصر الإشعارات داخل كارت ويكون شكله منظم. وجواه استخدمت SwitchListTile لأنه Widget جاهز بيعرض عنوان وساب تايتل وسويتش تشغيل وإيقاف."
           _buildSectionHeader("Preferences"),
           
+          // 1. كارت الـ Dark Mode متصل بالـ Bloc بالكامل
           Card(
-            
-            color: Colors.white,
             elevation: 0.5,
             margin: const EdgeInsets.symmetric(vertical: 6.0),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            child: SwitchListTile(
-              secondary: Icon(Icons.notifications_none, color: AppColors.primaryColor),
-              title: const Text(
-                "Notifications",
-                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
-              ),
-              subtitle: const Text(
-                "Manage your alerts and sounds",
-                style: TextStyle(fontSize: 13),
-              ),
-              activeColor: AppColors.primaryColor,
-              value: _notificationsEnabled,
-              onChanged: (bool value) async {
-                setState(() {
-                  _notificationsEnabled = value;
-                });
-                await CacheHelper.saveData(key: 'notifications_enabled', value: value);
-                
-                if (!mounted) return;
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(value ? "Notifications turned ON" : "Notifications turned OFF"),
-                        backgroundColor: Colors.green,
-                    duration: const Duration(seconds: 1),
+            child: BlocBuilder<ThemeCubit, bool>(
+              builder: (context, isDarkMode) {
+                return SwitchListTile(
+                  secondary: Icon(
+                    isDarkMode ? Icons.dark_mode : Icons.dark_mode_outlined, 
+                    color: AppColors.primaryColor,
                   ),
+                  title: const Text(
+                    "Dark Mode",
+                    style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
+                  ),
+                  subtitle: const Text(
+                    "Switch between light and dark themes",
+                    style: TextStyle(fontSize: 13),
+                  ),
+                  activeColor: AppColors.primaryColor,
+                  value: isDarkMode,
+                  onChanged: (bool value) {
+                    BlocProvider.of<ThemeCubit>(context).toggleTheme(value);
+                  },
                 );
               },
             ),
           ),
 
-
-
-
-
-
-
+          // 2. كارت الـ Language (تغيير اللغة) يعمل محلياً بالكامل بـ Bottom Sheet شيك جداً
+          _buildSettingTile(
+            context,
+            icon: Icons.language_outlined,
+            title: "Language",
+            subtitle: "Current Language: $_currentLanguage",
+            onTap: () => _showLanguageBottomSheet(context),
+          ),
 
           const Divider(height: 30),
 
           _buildSectionHeader("Support"),
           _buildSettingTile(
-          
+            context,
             icon: Icons.help_outline,
             title: "FAQ & Help",
             subtitle: "Get support and read our guides",
@@ -143,6 +108,7 @@ class _SettingScreenState extends State<SettingScreen> {
             },
           ),
           _buildSettingTile(
+            context,
             icon: Icons.info_outline,
             title: "About App",
             subtitle: "Version 1.0.0",
@@ -157,7 +123,7 @@ class _SettingScreenState extends State<SettingScreen> {
 
           const SizedBox(height: 40),
 
-          // زر تسجيل الخروج الفعلي
+          // زر تسجيل الخروج
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8.0),
             child: ElevatedButton.icon(
@@ -184,11 +150,6 @@ class _SettingScreenState extends State<SettingScreen> {
     );
   }
 
-
-
-
-
-
   Widget _buildSectionHeader(String title) {
     return Padding(
       padding: const EdgeInsets.only(left: 8.0, bottom: 8.0, top: 4.0),
@@ -204,15 +165,14 @@ class _SettingScreenState extends State<SettingScreen> {
     );
   }
 
-  Widget _buildSettingTile({
+  Widget _buildSettingTile(
+    BuildContext context, {
     required IconData icon,
     required String title,
     required String subtitle,
     required VoidCallback onTap,
   }) {
     return Card(
-                  color: Colors.white,
-
       elevation: 0.5,
       margin: const EdgeInsets.symmetric(vertical: 6.0),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -232,7 +192,54 @@ class _SettingScreenState extends State<SettingScreen> {
     );
   }
 
-  void _showEditProfileSheet(BuildContext context) {//"الدالة دي بتفتح Bottom Sheet من أسفل الشاشة علشان المستخدم يقدر يغير اسمه."
+  // شيت تغيير اللغة (Local 100%)
+  void _showLanguageBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        return Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Text(
+                "Select Language",
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 15),
+              ListTile(
+                title: const Text("English"),
+                trailing: _currentLanguage == "English" ? Icon(Icons.check, color: AppColors.primaryColor) : null,
+                onTap: () {
+                  setState(() {
+                    _currentLanguage = "English";
+                  });
+                  Navigator.pop(context);
+                },
+              ),
+              ListTile(
+                title: const Text("العربية (Arabic)"),
+                trailing: _currentLanguage == "العربية (Arabic)" ? Icon(Icons.check, color: AppColors.primaryColor) : null,
+                onTap: () {
+                  setState(() {
+                    _currentLanguage = "العربية (Arabic)";
+                  });
+                  Navigator.pop(context);
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void _showEditProfileSheet(BuildContext context) {
     final TextEditingController nameController = TextEditingController(text: _userName);
     showModalBottomSheet(
       context: context,
@@ -274,9 +281,10 @@ class _SettingScreenState extends State<SettingScreen> {
                     });
                     Navigator.pop(context);
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text("Name updated successfully!"),
-                       backgroundColor: Colors.green,
-                       duration: Duration(seconds: 1),
+                      const SnackBar(
+                        content: Text("Name updated successfully!"),
+                        backgroundColor: Colors.green,
+                        duration: Duration(seconds: 1),
                       ),
                     );
                   }
@@ -305,7 +313,7 @@ class _SettingScreenState extends State<SettingScreen> {
           title: const Text("Change Password"),
           content: TextField(
             controller: passwordController,
-            obscureText: true,//"بيخفي كلمة المرور أثناء الكتابة."
+            obscureText: true,
             decoration: const InputDecoration(
               labelText: "Enter new password",
               hintText: "At least 6 characters",
@@ -321,11 +329,11 @@ class _SettingScreenState extends State<SettingScreen> {
                 if (passwordController.text.length >= 6) {
                   Navigator.pop(context);
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text("Password updated successfully!") ,
-                    backgroundColor: Colors.green,
-                   duration: Duration(seconds: 1),),
-                    
-                    
+                    const SnackBar(
+                      content: Text("Password updated successfully!"),
+                      backgroundColor: Colors.green,
+                      duration: Duration(seconds: 1),
+                    ),
                   );
                 } else {
                   ScaffoldMessenger.of(context).showSnackBar(
@@ -364,7 +372,6 @@ class _SettingScreenState extends State<SettingScreen> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          backgroundColor: Colors.white,
           title: const Text("Logout"),
           content: const Text("Are you sure you want to log out?"),
           actions: [

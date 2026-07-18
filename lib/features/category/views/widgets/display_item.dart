@@ -13,6 +13,9 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // تحديد ما إذا كان التطبيق في الوضع الداكن حالياً
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     final hasDiscount =
         product.priceAfterDiscount != 0 &&
         product.priceAfterDiscount < product.price;
@@ -30,11 +33,15 @@ class ProductCard extends StatelessWidget {
       child: Container(
         margin: EdgeInsets.symmetric(vertical: 8.h),
         decoration: BoxDecoration(
-          color: Colors.white,
+          // تغيير لون خلفية الكارت بناءً على الوضع
+          color: isDarkMode ? Colors.grey.shade900 : Colors.white,
           borderRadius: BorderRadius.circular(15.r),
           border: Border.all(
             width: 2,
-            color: const Color(0xff004182).withAlpha(70),
+            // تغيير لون الحدود ليتناسب مع الـ Dark Mode
+            color: isDarkMode 
+                ? Colors.blueAccent.withAlpha(50) 
+                : const Color(0xff004182).withAlpha(70),
           ),
         ),
         child: Column(
@@ -54,9 +61,11 @@ class ProductCard extends StatelessWidget {
                     fit: BoxFit.cover,
                     placeholder: (context, url) => SizedBox(
                       height: 175.h,
-                      child: const Center(child: CircularProgressIndicator(
-                        color: Color.fromRGBO(0, 65, 130, 1),
-                      )),
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: isDarkMode ? Colors.blueAccent : const Color.fromRGBO(0, 65, 130, 1),
+                        ),
+                      ),
                     ),
                     errorWidget: (context, url, error) => SizedBox(
                       height: 175.h,
@@ -97,7 +106,8 @@ class ProductCard extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 15.sp,
                       height: 1.2,
-                      color: const Color(0xff06004F),
+                      // لون عنوان المنتج
+                      color: isDarkMode ? Colors.white : const Color(0xff06004F),
                     ),
                   ),
                   SizedBox(height: 5.h),
@@ -109,7 +119,7 @@ class ProductCard extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 17.sp,
                                 fontWeight: FontWeight.w500,
-                                color: const Color(0xff06004F),
+                                color: isDarkMode ? Colors.white : const Color(0xff06004F),
                               ),
                             ),
                             SizedBox(width: 5.w),
@@ -118,7 +128,10 @@ class ProductCard extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 12.sp,
                                 decoration: TextDecoration.lineThrough,
-                                color: const Color.fromRGBO(0, 65, 130, 0.6),
+                                // لون السعر الأصلي المشطوب
+                                color: isDarkMode 
+                                    ? Colors.grey.shade500 
+                                    : const Color.fromRGBO(0, 65, 130, 0.6),
                               ),
                             ),
                           ],
@@ -128,7 +141,7 @@ class ProductCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 15.sp,
                             fontWeight: FontWeight.w500,
-                            color: const Color(0xff06004F),
+                            color: isDarkMode ? Colors.white : const Color(0xff06004F),
                           ),
                         ),
                   SizedBox(height: 5.h),
@@ -139,7 +152,7 @@ class ProductCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: const Color(0xff06004F),
+                          color: isDarkMode ? Colors.grey.shade300 : const Color(0xff06004F),
                           fontSize: 14.sp,
                         ),
                       ),
@@ -174,8 +187,9 @@ class ProductCard extends StatelessWidget {
                             );
                           },
                           child: Container(
-                            decoration: const BoxDecoration(
-                              color: Color(0xff004182),
+                            decoration: BoxDecoration(
+                              // لون زر الإضافة للعربة
+                              color: isDarkMode ? Colors.blueAccent : const Color(0xff004182),
                               shape: BoxShape.circle,
                             ),
                             child: Icon(

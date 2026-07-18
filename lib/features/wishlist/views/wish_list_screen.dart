@@ -1,4 +1,4 @@
-import 'package:depi/features/cart/views/cartScreen.dart';
+//import 'package:depi/features/cart/views/cart_screen.dart';
 import 'package:depi/features/home/views/widgets/search_tap.dart';
 import 'package:depi/features/layout/controler/layout_cubit.dart'; // استيراد الـ LayoutCubit
 import 'package:depi/features/wishlist/controller/wishlist_cubit.dart';
@@ -6,15 +6,19 @@ import 'package:depi/features/wishlist/views/widgets/wishlistcard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
+//import 'package:flutter_svg/svg.dart';
 
 class WishListScreen extends StatelessWidget {
   const WishListScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // 1. فحص حالة الثيم الحالي (دارك مود ولا لا؟)
+    bool isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
-      backgroundColor: Colors.white,
+      // 2. شيلنا الأبيض الثابت وخليناه يتغير مع الثيم تلقائياً
+      backgroundColor: isDark ? const Color(0xFF121212) : Colors.white,
       body: SafeArea(
         child: Column(
           children: [
@@ -24,7 +28,6 @@ class WishListScreen extends StatelessWidget {
                 children: [
                   Expanded(child: const Searchtap()),
                   const SizedBox(width: 12),
-                  
                 ],
               ),
             ),
@@ -41,24 +44,29 @@ class WishListScreen extends StatelessWidget {
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.shopping_bag_outlined,
                             size: 70,
-                            color: Color(0xff004182),
+                            // 3. الأيقونة تقلب أبيض في الدارك مود وتفضل زرقاء في اللايت مود
+                            color: isDark ? Colors.white : const Color(0xff004182),
                           ),
                           const SizedBox(height: 16),
-                          const Text(
+                          Text(
                             'Your wishlist is empty',
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: Color(0xff004182),
+                              // 4. العنوان يقلب أبيض في الدارك مود
+                              color: isDark ? Colors.white : const Color(0xff004182),
                             ),
                           ),
                           const SizedBox(height: 8),
-                          const Text(
+                          Text(
                             'Add items to your wishlist to see them here.',
-                            style: TextStyle(fontSize: 12, color: Colors.grey),
+                            style: TextStyle(
+                              fontSize: 12, 
+                              color: isDark ? Colors.grey[400] : Colors.grey,
+                            ),
                           ),
                           const SizedBox(height: 24),
                           OutlinedButton.icon(
@@ -68,8 +76,9 @@ class WishListScreen extends StatelessWidget {
                             icon: const Icon(Icons.arrow_back, size: 16),
                             label: const Text('Back to Home'),
                             style: OutlinedButton.styleFrom(
-                              foregroundColor: const Color(0xff004182),
-                              side: const BorderSide(color: Color(0xff004182)),
+                              // 5. زرار الرجوع يتماشى مع الـ Dark Mode
+                              foregroundColor: isDark ? Colors.white : const Color(0xff004182),
+                              side: BorderSide(color: isDark ? Colors.white : const Color(0xff004182)),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(20),
                               ),

@@ -10,7 +10,12 @@ void showOrderConfirmationDialog(
   showDialog(
     context: context,
     builder: (context) {
+      
+      final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
       return AlertDialog(
+       
+        backgroundColor: isDarkMode ? const Color(0xFF1E293B) : Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20.r),
         ),
@@ -18,52 +23,73 @@ void showOrderConfirmationDialog(
         title: Center(
           child: Text(
             "Order Summary",
-            style: TextStyle(fontSize: 20.sp, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: 20.sp, 
+              fontWeight: FontWeight.bold,
+              color: isDarkMode ? Colors.white : Colors.black, 
+            ),
           ),
         ),
 
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _row("Subtotal", "EGP ${subtotal.toStringAsFixed(0)}"),
+            _row(context, "Subtotal", "EGP ${subtotal.toStringAsFixed(0)}"),
 
             SizedBox(height: 10.h),
 
-            _row("Discount", "- EGP ${discount.toStringAsFixed(0)}"),
+            _row(
+              context, 
+              "Discount", 
+              "- EGP ${discount.toStringAsFixed(0)}", 
+              isDiscount: true,
+            ),
 
             SizedBox(height: 10.h),
 
-            _row("Shipping", "EGP 50"),
+            _row(context, "Shipping", "EGP 50"),
 
-            Divider(height: 25.h),
+            Divider(
+              height: 25.h,
+              color: isDarkMode ? Colors.white24 : null, 
+            ),
 
-            _row("Total", "EGP ${total.toStringAsFixed(0)}"),
+            _row(context, "Total", "EGP ${total.toStringAsFixed(0)}", isTotal: true),
           ],
         ),
 
         actions: [
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xff004182),
-            ),
+          SizedBox(
+            width: double.infinity, 
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: isDarkMode ? const Color(0xFF64B5F6) : const Color(0xff004182),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+              ),
 
-            onPressed: () {
-              Navigator.pop(context);
+              onPressed: () {
+                Navigator.pop(context);
 
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text("✅ Order Confirmed Successfully")),
-              );
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text("✅ Order Confirmed Successfully")),
+                );
 
-              print("========== ORDER ==========");
-              print("Subtotal : $subtotal");
-              print("Discount : $discount");
-              print("Total : $total");
-              print("============================");
-            },
+                print("========== ORDER ==========");
+                print("Subtotal : $subtotal");
+                print("Discount : $discount");
+                print("Total : $total");
+                print("============================");
+              },
 
-            child: const Text(
-              "Confirm Order",
-              style: TextStyle(color: Colors.white),
+              child: Text(
+                "Confirm Order",
+                style: TextStyle(
+                  color: isDarkMode ? Colors.black : Colors.white, 
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ),
           ),
         ],
@@ -72,14 +98,35 @@ void showOrderConfirmationDialog(
   );
 }
 
-Widget _row(String title, String value) {
+
+Widget _row(BuildContext context, String title, String value, {bool isTotal = false, bool isDiscount = false}) {
+  final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+  
+  // تحديد الألوان ديناميكياً
+  final defaultTextColor = isDarkMode ? Colors.white : Colors.black;
+  final labelColor = isDarkMode ? Colors.grey[300]! : Colors.black87;
+
   return Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
 
     children: [
-      Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+      Text(
+        title, 
+        style: TextStyle(
+          fontWeight: isTotal ? FontWeight.w700 : FontWeight.w600,
+          color: isTotal ? defaultTextColor : labelColor,
+        ),
+      ),
 
-      Text(value),
+      Text(
+        value,
+        style: TextStyle(
+          fontWeight: FontWeight.w700,
+          color: isDiscount 
+              ? (isDarkMode ? Colors.red[300] : Colors.red) 
+              : defaultTextColor,
+        ),
+      ),
     ],
   );
 }

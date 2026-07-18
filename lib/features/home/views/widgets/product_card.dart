@@ -20,13 +20,17 @@ class Productcard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: isDarkMode ? Colors.grey.shade900 : Colors.white,
         borderRadius: BorderRadius.circular(15.r),
         border: Border.all(
           width: 2,
-          color: const Color(0xff004182).withAlpha(70),
+          color: isDarkMode 
+              ? Colors.blueAccent.withAlpha(70) 
+              : const Color(0xff004182).withAlpha(70),
         ),
       ),
       child: Column(
@@ -40,8 +44,7 @@ class Productcard extends StatelessWidget {
                   topRight: Radius.circular(13.r),
                 ),
                 child: Image(
-                  image:
-                      imageProvider ??
+                  image: imageProvider ??
                       const NetworkImage(
                         'https://d2v5dzhdg4zhx3.cloudfront.net/web-assets/images/storypages/primary/ProductShowcasesampleimages/JPEG/Product+Showcase-1.jpg',
                       ),
@@ -77,7 +80,7 @@ class Productcard extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 15.sp,
                     height: 1.2,
-                    color: const Color(0xff06004F),
+                    color: isDarkMode ? Colors.white : const Color(0xff06004F),
                   ),
                 ),
 
@@ -93,7 +96,7 @@ class Productcard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 17.sp,
                               fontWeight: FontWeight.w500,
-                              color: const Color.fromRGBO(6, 0, 79, 1),
+                              color: isDarkMode ? Colors.blueAccent : const Color.fromRGBO(6, 0, 79, 1),
                             ),
                           ),
                           SizedBox(width: 5.w),
@@ -102,7 +105,9 @@ class Productcard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 12.sp,
                               decoration: TextDecoration.lineThrough,
-                              color: const Color.fromRGBO(0, 65, 130, 0.6),
+                              color: isDarkMode 
+                                  ? Colors.grey.shade500 
+                                  : const Color.fromRGBO(0, 65, 130, 0.6),
                             ),
                           ),
                         ],
@@ -114,7 +119,7 @@ class Productcard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 15.sp,
                           fontWeight: FontWeight.w500,
-                          color: const Color.fromRGBO(6, 0, 79, 1),
+                          color: isDarkMode ? Colors.white : const Color.fromRGBO(6, 0, 79, 1),
                         ),
                       ),
 
@@ -125,7 +130,7 @@ class Productcard extends StatelessWidget {
                     Text(
                       'Review (${products[index].ratingsAverage})',
                       style: TextStyle(
-                        color: const Color.fromRGBO(6, 0, 79, 1),
+                        color: isDarkMode ? Colors.grey.shade400 : const Color.fromRGBO(6, 0, 79, 1),
                         fontSize: 15.sp,
                       ),
                     ),
@@ -155,7 +160,9 @@ class Productcard extends StatelessWidget {
                             },
                             style: IconButton.styleFrom(
                               padding: EdgeInsets.zero,
-                              backgroundColor: const Color.fromRGBO(0, 65, 130, 1),
+                              backgroundColor: isDarkMode 
+                                  ? Colors.blueAccent 
+                                  : const Color.fromRGBO(0, 65, 130, 1),
                             ),
                             icon: isLoading
                                 ? SizedBox(

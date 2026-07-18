@@ -22,10 +22,17 @@ class ProductDetailsActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // التحقق من وضع الـ Dark Mode الحالي
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
+    // تحديد اللون الأساسي للعناصر (أزرق فاتح في الدارك، وأزرق غامق في اللايت)
+    final primaryColor = isDarkMode ? const Color(0xFF64B5F6) : const Color.fromRGBO(0, 65, 130, 1);
+
     return Material(
-      color: Colors.white,
+      // لون خلفية الشريط السفلي حسب المود
+      color: isDarkMode ? const Color(0xFF121B2A) : Colors.white,
       elevation: 12,
-      shadowColor: Colors.black12,
+      shadowColor: isDarkMode ? Colors.black38 : Colors.black12,
       child: SafeArea(
         top: false,
         child: Padding(
@@ -37,7 +44,7 @@ class ProductDetailsActions extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 10.w),
                 decoration: BoxDecoration(
                   border: Border.all(
-                    color: const Color.fromRGBO(0, 65, 130, 1),
+                    color: primaryColor,
                     width: 1.5,
                   ),
                   borderRadius: BorderRadius.circular(12.r),
@@ -48,7 +55,7 @@ class ProductDetailsActions extends StatelessWidget {
                       onTap: onDecrease,
                       child: Icon(
                         Icons.remove,
-                        color: const Color.fromRGBO(0, 65, 130, 1),
+                        color: primaryColor,
                         size: 20.sp,
                       ),
                     ),
@@ -58,7 +65,7 @@ class ProductDetailsActions extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 16.sp,
                         fontWeight: FontWeight.w700,
-                        color: const Color.fromRGBO(0, 65, 130, 1),
+                        color: primaryColor,
                       ),
                     ),
                     SizedBox(width: 16.w),
@@ -66,7 +73,7 @@ class ProductDetailsActions extends StatelessWidget {
                       onTap: onIncrease,
                       child: Icon(
                         Icons.add,
-                        color: const Color.fromRGBO(0, 65, 130, 1),
+                        color: primaryColor,
                         size: 20.sp,
                       ),
                     ),
@@ -88,8 +95,7 @@ class ProductDetailsActions extends StatelessWidget {
                       child: ElevatedButton(
                         onPressed: isLoading ? null : onAddToCart,
                         style: ElevatedButton.styleFrom(
-                          backgroundColor:
-                              const Color.fromRGBO(0, 65, 130, 1),
+                          backgroundColor: primaryColor,
                           elevation: 0,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(12.r),
@@ -99,9 +105,10 @@ class ProductDetailsActions extends StatelessWidget {
                             ? SizedBox(
                                 width: 22.w,
                                 height: 22.h,
-                                child: const CircularProgressIndicator(
+                                child: CircularProgressIndicator(
                                   strokeWidth: 2.5,
-                                  color: Colors.white,
+                                  // لون مؤشر التحميل يتغير ليناسب لون الزرار وخلفيته
+                                  color: isDarkMode ? Colors.black : Colors.white,
                                 ),
                               )
                             : Text(
@@ -109,7 +116,8 @@ class ProductDetailsActions extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w700,
-                                  color: Colors.white,
+                                  // لون النص يصبح أسود في الدارك مود لتحقيق تباين مريح مع الأزرق الفاتح
+                                  color: isDarkMode ? Colors.black : Colors.white,
                                 ),
                               ),
                       ),

@@ -10,18 +10,28 @@ class ProductByCategotyPhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     CategoryCubit categoryCubit = CategoryCubit.get(context);
+    
     return Scaffold(
+      backgroundColor: isDarkMode ? Colors.grey.shade900 : Colors.white,
       appBar: AppBar(
-        
-        backgroundColor: Colors.white,
+        backgroundColor: isDarkMode ? Colors.grey.shade900 : Colors.white,
         centerTitle: true,
-        title: Text('Products', style: TextStyle(fontWeight: FontWeight.w500,
-              color: const Color.fromRGBO(6, 0, 79, 1),)),
-        surfaceTintColor: Colors.white,
+        title: Text(
+          'Products', 
+          style: TextStyle(
+            fontWeight: FontWeight.w500,
+            color: isDarkMode ? Colors.white : const Color.fromRGBO(6, 0, 79, 1),
+          ),
+        ),
+        surfaceTintColor: isDarkMode ? Colors.grey.shade900 : Colors.white,
         automaticallyImplyLeading: false,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+          icon: Icon(
+            Icons.arrow_back,
+            color: isDarkMode ? Colors.white : const Color.fromRGBO(6, 0, 79, 1),
+          ),
           onPressed: () {
             categoryCubit.productOFcategory.clear();
             Navigator.pop(context);
@@ -29,10 +39,9 @@ class ProductByCategotyPhoto extends StatelessWidget {
         ),
       ),
       body: categoryCubit.productOFcategory.isEmpty
-          ? Emptycategory()
+          ? const Emptycategory()
           : CustomScrollView(
               scrollDirection: Axis.vertical,
-
               slivers: [
                 SliverPadding(
                   padding: const EdgeInsets.all(8.0),

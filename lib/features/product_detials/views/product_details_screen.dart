@@ -1,6 +1,6 @@
 import 'package:depi/features/cart/controller/cart_cubit.dart';
-import 'package:depi/features/cart/controller/cart_states.dart';
-import 'package:depi/features/cart/views/cartScreen.dart';
+//import 'package:depi/features/cart/controller/cart_states.dart';
+import 'package:depi/features/cart/views/cart_screen.dart';
 import 'package:depi/features/cart/views/widgets/cart_badge.dart';
 import 'package:depi/features/product_detials/controller/product_details_cubit.dart';
 import 'package:depi/features/product_detials/controller/product_details_states.dart';

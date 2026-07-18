@@ -1,6 +1,6 @@
 import 'package:depi/features/cart/controller/cart_cubit.dart';
 import 'package:depi/features/cart/controller/cart_states.dart';
-import 'package:depi/features/cart/views/cartScreen.dart';
+import 'package:depi/features/cart/views/cart_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,6 +11,12 @@ class CartBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 1. التحقق من وضع الـ Dark Mode الحالي
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
+
+    // 2. تحديد لون أيقونة العربة حسب الـ Mode (أبيض في الدارك، وأزرق التطبيق أو أسود في اللايت)
+    final iconColor = isDarkMode ? Colors.white : const Color(0xff004182);
+
     return BlocBuilder<CartCubit, CartStates>(
       builder: (context, state) {
         int count = 0;
@@ -31,14 +37,15 @@ class CartBadge extends StatelessWidget {
             clipBehavior: Clip.none,
             children: [
               Padding(
-                        padding: const EdgeInsets.all(7),
-                        child: SvgPicture.asset(
-                          'assets/svgs/shopingcart.svg',
-                          height: 25.h,
-                          width: 25.w,
-                        ),
-                      ),
-
+                padding: const EdgeInsets.all(7),
+                child: SvgPicture.asset(
+                  'assets/svgs/shopingcart.svg',
+                  height: 25.h,
+                  width: 25.w,
+                  // تلوين الـ SVG ديناميكياً ليناسب الخلفية
+                  colorFilter: ColorFilter.mode(iconColor, BlendMode.srcIn),
+                ),
+              ),
               if (count > 0)
                 Positioned(
                   right: -6,
@@ -46,7 +53,7 @@ class CartBadge extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(5),
                     decoration: const BoxDecoration(
-                      color: Colors.red,
+                      color: Colors.red, // بتفضل حمراء عشان الـ Notification Alert يفضل واضح
                       shape: BoxShape.circle,
                     ),
                     child: Text(

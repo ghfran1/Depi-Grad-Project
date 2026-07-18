@@ -15,10 +15,11 @@ class _EmptycategoryState extends State<Emptycategory> {
   
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     var cubit = LayoutCubit.get(context);
     return Expanded(
                                     child: Container(
-                                      color: Colors.white,
+                                      color: isDarkMode ? Colors.grey.shade900 : Colors.white,
                                       width: double.infinity,
                                       child: Column(
                                         mainAxisAlignment:
@@ -29,9 +30,9 @@ class _EmptycategoryState extends State<Emptycategory> {
                                           Icon(
                                             Icons.shopping_cart_outlined,
                                             size: 120.sp,
-                                            color: Color(
-                                              0xff004182,
-                                            ).withOpacity(0.3),
+                                            color: isDarkMode 
+                                                ? Colors.blueAccent.withAlpha(76) 
+                                                : const Color(0xff004182).withAlpha(76),
                                           ),
                                           SizedBox(height: 25.h),
                                           Text(
@@ -40,9 +41,9 @@ class _EmptycategoryState extends State<Emptycategory> {
                                             style: TextStyle(
                                               fontSize: 20.sp,
                                               fontWeight: FontWeight.w600,
-                                              color: Color(
-                                                0xff004182,
-                                              ).withOpacity(0.5),
+                                              color: isDarkMode 
+                                                  ? Colors.white.withAlpha(128) 
+                                                  : const Color(0xff004182).withAlpha(128),
                                             ),
                                           ),
                                           SizedBox(height: 15.h),
@@ -55,16 +56,16 @@ class _EmptycategoryState extends State<Emptycategory> {
                                                 ).pushAndRemoveUntil(
                                                   MaterialPageRoute(
                                                     builder: (context) =>
-                                                        Shoplayout(),
+                                                        const Shoplayout(),
                                                   ),
                                                   (route) => false,
                                                 );
                                               });
                                             },
                                             style: ElevatedButton.styleFrom(
-                                              backgroundColor: Color(
-                                                0xff004182,
-                                              ),
+                                              backgroundColor: isDarkMode 
+                                                  ? Colors.blueAccent 
+                                                  : const Color(0xff004182),
                                               padding: EdgeInsets.symmetric(
                                                 horizontal: 25.w,
                                                 vertical: 12.h,

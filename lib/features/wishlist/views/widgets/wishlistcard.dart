@@ -14,14 +14,21 @@ class WishListCard extends StatelessWidget {
     const borderWidth = 1.5;
     final outerRadius = 20.r;
 
+    // 1. فحص حالة الثيم الحالي (دارك مود ولا لا؟)
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Container(
       height: 135.h,
       margin: EdgeInsets.symmetric(horizontal: 4.w),
       decoration: BoxDecoration(
-        color: Colors.white,
+        // 2. تغيير خلفية الكارت بناءً على الثيم
+        color: isDark ? const Color(0xFF1E1E1E) : Colors.white,
         borderRadius: BorderRadius.circular(outerRadius),
         border: Border.all(
-          color: const Color(0xff004182).withOpacity(0.3),
+          // 3. جعل لون الحواف أكثر هدوءاً في الدارك مود
+          color: isDark 
+              ? Colors.white.withOpacity(0.15) 
+              : const Color(0xff004182).withOpacity(0.3),
           width: borderWidth,
         ),
       ),
@@ -37,7 +44,7 @@ class WishListCard extends StatelessWidget {
                 product.imagecover,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) =>
-                    const Icon(Icons.broken_image, size: 50),
+                    Icon(Icons.broken_image, size: 50, color: isDark ? Colors.grey : Colors.grey[400]),
               ),
             ),
             Expanded(
@@ -63,7 +70,8 @@ class WishListCard extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 18.sp,
                               fontWeight: FontWeight.w600,
-                              color: const Color(0xff06004F),
+                              // 4. لون العنوان يقلب أبيض في الدارك مود
+                              color: isDark ? Colors.white : const Color(0xff06004F),
                             ),
                           ),
                         ),
@@ -75,20 +83,22 @@ class WishListCard extends StatelessWidget {
                           },
                           child: Container(
                             padding: EdgeInsets.all(6.r),
-                            decoration: const BoxDecoration(
-                              color: Colors.white,
+                            decoration: BoxDecoration(
+                              // 5. تعديل خلفية دائرة أيقونة المفضلة والـ shadow بتاعها
+                              color: isDark ? const Color(0xFF2C2C2C) : Colors.white,
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black12,
+                                  color: isDark ? Colors.black26 : Colors.black12,
                                   blurRadius: 4,
-                                  offset: Offset(0, 2),
+                                  offset: const Offset(0, 2),
                                 ),
                               ],
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.favorite,
-                              color: Color(0xff004182),
+                              // 6. الأيقونة تنور بلون فاتح أو تفضل باللون الأزرق حسب الثيم
+                              color: isDark ? const Color(0xFFFF4D6D) : const Color(0xff004182),
                               size: 22,
                             ),
                           ),
@@ -104,13 +114,14 @@ class WishListCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 14.sp,
                             fontWeight: FontWeight.w600,
-                            color: const Color(0xff06004F),
+                            // 7. لون نص التقييم
+                            color: isDark ? Colors.white70 : const Color(0xff06004F),
                           ),
                         ),
                         SizedBox(width: 4.w),
                         Text(
                           "(${product.ratingsQuantity})",
-                          style: TextStyle(fontSize: 13.sp, color: Colors.grey),
+                          style: TextStyle(fontSize: 13.sp, color: isDark ? Colors.grey[500] : Colors.grey),
                         ),
                       ],
                     ),
@@ -126,7 +137,8 @@ class WishListCard extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 16.sp,
                                 fontWeight: FontWeight.bold,
-                                color: const Color(0xff06004F),
+                                // 8. لون السعر الحالي
+                                color: isDark ? const Color(0xFF64B5F6) : const Color(0xff06004F),
                               ),
                             ),
                             SizedBox(width: 8.w),
@@ -134,7 +146,10 @@ class WishListCard extends StatelessWidget {
                               "EGP ${(product.price * 1.25).toStringAsFixed(0)}",
                               style: TextStyle(
                                 fontSize: 12.sp,
-                                color: const Color(0xff06004F).withOpacity(0.6),
+                                // 9. لون السعر القديم المشطوب
+                                color: isDark 
+                                    ? Colors.white.withOpacity(0.4) 
+                                    : const Color(0xff06004F).withOpacity(0.6),
                                 decoration: TextDecoration.lineThrough,
                               ),
                             ),
@@ -162,7 +177,8 @@ class WishListCard extends StatelessWidget {
                               );
                             },
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xff004182),
+                              // 10. زرار إضافة السلة يتماشى مع الدارك مود بلمسة أنيقة
+                              backgroundColor: isDark ? const Color(0xFF0D47A1) : const Color(0xff004182),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(18.r),
                               ),

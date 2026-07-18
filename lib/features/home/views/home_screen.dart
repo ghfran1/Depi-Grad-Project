@@ -20,7 +20,7 @@ class Homescreen extends StatefulWidget {
 class _HomescreenState extends State<Homescreen> {
   final TextEditingController _searchController = TextEditingController();
 
-  Widget _buildHomeContent(HomeCubit cubit) {
+  Widget _buildHomeContent(HomeCubit cubit, bool isDarkMode) {
     if (!cubit.isSearchActive) {
       return CustomScrollView(
         scrollDirection: Axis.vertical,
@@ -42,13 +42,13 @@ class _HomescreenState extends State<Homescreen> {
     }
 
     if (cubit.submittedQuery.isEmpty) {
-      return Container(color: Colors.white);
+      return Container(color: isDarkMode ? Colors.black : Colors.white);
     }
 
     final matchedProducts = cubit.searchedProducts;
 
     if (matchedProducts.isEmpty) {
-      return Container(color: Colors.white);
+      return Container(color: isDarkMode ? Colors.black : Colors.white);
     }
 
     return CustomScrollView(
@@ -66,6 +66,7 @@ class _HomescreenState extends State<Homescreen> {
 
   @override
   Widget build(BuildContext context) {
+    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
     // var categoryCubit = CategoryCubit.get(context);
     return BlocBuilder<HomeCubit, HomeStates>(
       builder: (context, state) {
@@ -144,27 +145,27 @@ class _HomescreenState extends State<Homescreen> {
               }
             },
             child: Scaffold(
-              backgroundColor: Colors.white,
+              backgroundColor: isDarkMode ? Colors.black : Colors.white,
               body:
                   cubit.products.isNotEmpty
                       ?
-                 Column(
-                  children: [
-                    Padding(
-                      padding: EdgeInsetsGeometry.symmetric(horizontal: 10.w),
-                      child: Searchtap(
-                        controller: _searchController,
-                        onSearchTap: cubit.activateSearch,
-                        onSearchSubmitted: cubit.submitSearch,
-                      ),
-                    ),
-                    SizedBox(height: 20.h),
-                    Expanded(child: _buildHomeContent(cubit)),
-                  ],
-                )
-                :  const Center(
+                  Column(
+                   children: [
+                     Padding(
+                       padding: EdgeInsetsGeometry.symmetric(horizontal: 10.w),
+                       child: Searchtap(
+                         controller: _searchController,
+                         onSearchTap: cubit.activateSearch,
+                         onSearchSubmitted: cubit.submitSearch,
+                       ),
+                     ),
+                     SizedBox(height: 20.h),
+                     Expanded(child: _buildHomeContent(cubit, isDarkMode)),
+                   ],
+                 )
+                 :  Center(
                   child: CircularProgressIndicator(
-                    color: Color.fromRGBO(0, 65, 130, 1),
+                    color: isDarkMode ? Colors.blueAccent : const Color.fromRGBO(0, 65, 130, 1),
                   ),
                 ),
                 ),
